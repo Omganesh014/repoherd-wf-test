@@ -1,0 +1,23 @@
+name: RepoHerd
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["RepoHerd trigger"]
+    types: [completed]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: repoherd-${{ github.event.issue.number || format('{0}-{1}', github.event.workflow_run.head_repository.full_name, github.event.workflow_run.head_branch) }}
+  cancel-in-progress: false
+jobs:
+  repoherd:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Omganesh014/repoherd@test/27-workflow-run-dist
