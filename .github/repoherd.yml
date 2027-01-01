@@ -1,0 +1,10 @@
+mode: active
+
+checks:
+  enabled: true
+  skip_maintainers: false
+  linked_issue:
+    enabled: true
+
+pr_size:
+  enabled: true
