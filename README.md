@@ -1,2 +1,3 @@
 # repoherd-wf-test
-Public sandbox to verify RepoHerd #27 workflow_run fork PR checks (default Actions policy)
+
+Testing RepoHerd #27 artifact-free `workflow_run` on a real fork PR with default GitHub Actions policy.
